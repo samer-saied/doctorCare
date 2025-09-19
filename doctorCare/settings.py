@@ -1,7 +1,6 @@
 import os
-import dj_database_url
 from pathlib import Path
-from decouple import config
+from urllib.parse import urlparse, parse_qsl
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -15,7 +14,7 @@ SECRET_KEY = 'django-insecure-jc&i&w5l2@l-xm3&m=2@i2c10a6jgv8e7jowo^8^m3hul5+7_o
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['.now.sh', 'localhost', '127.0.0.1','eu-west-2.aws.neon.tech','sobes47812.pythonanywhere.com']
+ALLOWED_HOSTS = ['.now.sh', 'localhost', '127.0.0.1','eu-west-2.aws.neon.tech','sobes47812.pythonanywhere.com','*.neon.tech','*.aws.neon.tech']
 
 # Application definition
 
@@ -33,9 +32,9 @@ INSTALLED_APPS = [
     'medical_records',
     'reservations',
     ]
-    
+
 TAILWIND_APP_NAME = 'theme'
-    
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -71,23 +70,20 @@ WSGI_APPLICATION = 'doctorCare.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-DATABASE_URL = config('DATABASE_URL', default=None)
+DATABASE_URL = 'postgresql://neondb_owner:npg_MiNIV9t1FDXh@ep-fancy-sun-ab9glvkv-pooler.eu-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require'
+tmpPostgres = urlparse(DATABASE_URL)
 
-if DATABASE_URL:
-    DATABASES = {
-        'default': dj_database_url.config(
-            default=DATABASE_URL,
-            conn_max_age=600,
-            ssl_require=True
-        )
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': tmpPostgres.path.replace('/', ''),
+        'USER': tmpPostgres.username,
+        'PASSWORD': tmpPostgres.password,
+        'HOST': tmpPostgres.hostname,
+        'PORT': 5432,
+        'OPTIONS': dict(parse_qsl(tmpPostgres.query)),
     }
-else:
-    DATABASES = {
-        'default': dj_database_url.config(
-            default=config('DATABASE_URL'),
-            conn_max_age=600,
-            ssl_require=True)
-    }
+}
 
 
 # Password validation
