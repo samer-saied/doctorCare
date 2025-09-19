@@ -1,0 +1,40 @@
+{% extends "base.html" %} {% load static %} {% block content %}
+<!-- FullCalendar CSS -->
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.19/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.19/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/interaction@6.1.19/index.global.min.js"></script>
+<div class="flex flex-col p-8 container">
+  <div class="flex flex-row justify-between">
+    <h1 class="text-3xl font-bold mb-4">Reservations</h1>
+    <a
+      href="{% url 'create_patient' %}"
+      class="btn btn-primary mb-4 rounded-md border-4 bg-amber-500 p-3"
+      >Add New Reservations</a
+    >
+  </div>
+  <div class="p-3 bg-gray-100 rounded-md shadow-md">
+    <div id="calendar" class="max-h-screen"></div>
+  </div>
+</div>
+
+<script>
+  // Pass the JSON safely to JS
+  document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+      events: {{ reservations_json|safe }},
+      headerToolbar: {
+        left: 'prev,today,next',
+        center: 'title',
+        right: 'dayGridMonth,dayGridWeek,dayGridDay'
+      },
+      dateClick: function(info) {
+        alert('ياعم شريف يا سكره انت ضغط علي يوم ' + info.dateStr);
+      }
+    });
+    calendar.render();
+  });
+</script>
+
+{% endblock %}

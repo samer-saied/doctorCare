@@ -1,0 +1,26 @@
+{
+  "builds": [
+    {
+      "src": "doctorCare/wsgi.py",
+      "use": "@vercel/python",
+      "config": {
+        "installCommand": "pip install -r requirements.txt",
+        "buildCommand": "python manage.py collectstatic --noinput"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "doctorCare/wsgi.py"
+    }
+  ],
+  "env": {
+    "DJANGO_SETTINGS_MODULE": "doctorCare.settings",
+    "DATABASE_URL": "postgresql://neondb_owner:npg_MiNIV9t1FDXh@ep-fancy-sun-ab9glvkv-pooler.eu-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+  }
+}

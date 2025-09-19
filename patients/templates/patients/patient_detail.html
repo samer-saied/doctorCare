@@ -1,0 +1,98 @@
+{% extends "base.html" %} {% block content %} {% if patient %}
+
+<div class="bg-white m-5 shadow-lg rounded-xl w-9/12 h-full">
+  <div
+    class="bg-sky-800 h-14 rounded-t-xl flex flex-row justify-start items-center"
+  >
+    <a
+      href="{% url 'index_patient' %}"
+      class="bg-sky-800 hover:bg-sky-900 text-white font-bold py-2 px-4 no-underline rounded cursor-pointer"
+    >
+      < Back
+    </a>
+  </div>
+  <div class="flex flex-col items-center justify-center p-4 h-fit">
+    <a href="#" class="relative block">
+      <img
+        alt="profil"
+        src="https://images.unsplash.com/photo-1461935793258-ac2ac2c930b2?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        class="mx-auto object-cover rounded-full h-16 w-16 border-2 border-white"
+      />
+    </a>
+    <p class="mt-2 text-xl font-medium text-gray-800">{{ patient.name }}</p>
+    <p class="mb-4 text-xs text-gray-400">
+      {{ patient.address }} {{ patient.city }} {{ patient.state }} ,
+      {{patient.country }}
+    </p>
+    <p class="p-2 px-4 text-xs text-white bg-pink-500 rounded-full">
+      {{ patient.gender }}
+    </p>
+
+    <div class="w-full p-2 mt-4 rounded-lg space-y-3">
+      <p class="text-gray-700">
+        <span class="font-bold text-gray-900">Phone Number:</span>
+        {{patient.phone_number }}
+      </p>
+      <p class="text-gray-700">
+        <span class="font-bold text-gray-900">Mobile Number:</span>
+        {{patient.mobile }}
+      </p>
+      <p class="text-gray-700">
+        <span class="font-bold text-gray-900">Email:</span>
+        {{patient.email|default:"Not provided" }}
+      </p>
+      <p class="text-gray-700">
+        <span class="font-bold text-gray-900">Birth Date:</span>
+        {{patient.birth_date }}
+      </p>
+      <p class="text-gray-700">
+        <span class="font-bold text-gray-900">Age:</span> {{patient.age }} years
+      </p>
+      <p class="text-gray-700">
+        <span class="font-bold text-gray-900">Marital Status:</span>
+        {{patient.marital_status }}
+      </p>
+      <p class="text-gray-700">
+        <span class="font-bold text-gray-900">Occupation:</span>
+        {{patient.occupation |default:"Not provided"}}
+      </p>
+
+      <div class="border-t border-gray-200 pt-3 mt-3">
+        <p class="text-gray-700">
+          <span class="font-bold text-gray-900">Medical History:</span>
+          {{patient.medical_history|default:"Not provided" }}
+        </p>
+        <p class="text-gray-700">
+          <span class="font-bold text-gray-900">Blood Group:</span>
+          {{patient.blood_group|default:"Not provided" }}
+        </p>
+      </div>
+
+      <div class="border-t border-gray-200 pt-3 mt-3">
+        <p class="text-gray-700">
+          <span class="font-bold text-gray-900">Emergency Contact:</span>
+          {{patient.emergency_contact|default:"Not provided" }}
+        </p>
+        <p class="text-gray-700">
+          <span class="font-bold text-gray-900">Emergency Contact Phone:</span>
+          {{patient.emergency_contact_phone|default:"Not provided" }}
+        </p>
+      </div>
+
+      <div class="border-t border-gray-200 pt-3 mt-3">
+        <div
+          class="flex flex-row items-start justify-between text-sm text-gray-500"
+        >
+          <p>
+            <span class="font-medium">Created:</span> {{patient.created_at|date:"F j, Y, g:i a" }}
+          </p>
+          <p>
+            <span class="font-medium">Last Updated:</span> {{patient.updated_at|date:"F j, Y, g:i a" }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endif %} {% endblock content %}

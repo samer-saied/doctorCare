@@ -1,0 +1,156 @@
+{% extends "base.html" %} {% block content %}
+<div class="container mx-auto m-4 border border-gray-200 rounded-xl h-fit p-0">
+  <div
+    class="flex flex-row justify-between items-center h-14 w-full bg-sky-800 rounded-t-xl p-0 m-0"
+  >
+    <a
+      href="{% url 'index_patient' %}"
+      class="bg-sky-800 hover:bg-sky-900 text-white font-bold py-2 px-4 no-underline rounded cursor-pointer"
+    >
+      Back
+    </a>
+    <h2
+      class="w-full text-2xl font-bold text-center text-white justify-center items-center"
+    >
+      Create New Patient Record
+    </h2>
+  </div>
+
+  <form
+    class="max-w-2xl mx-auto p-6 bg-white rounded-md shadow-md border border-gray-300 my-10"
+    action="{% url 'create_patient' %}"
+    method="POST"
+  >
+    {% csrf_token %} {% if error_message %}
+    <p class="text-red-600 py-5">* {{ error_message }}</p>
+    {% endif %}
+
+    <div class="relative py-1">
+      <label for="name" class="text-gray-700">
+        Name
+        <span class="text-red-500 required-dot"> * </span>
+      </label>
+      <input
+        type="text"
+        id="name"
+        class="rounded-lg border-transparent flex-1 appearance-none border border-gray-500 w-full py-2 px-2 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent"
+        name="name"
+        placeholder="Patient name"
+      />
+    </div>
+
+    <div class="relative py-1">
+      <label for="phone_number" class="text-gray-700">
+        phone
+        <span class="text-red-500 required-dot"> * </span>
+      </label>
+      <input
+        type="text"
+        id="phone_number"
+        class="rounded-lg border-transparent flex-1 appearance-none border border-gray-500 w-full py-2 px-2 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent"
+        name="phone_number"
+        placeholder="Patient Phone"
+      />
+    </div>
+
+    <div class="relative py-1">
+      <label for="mobile" class="text-gray-700">
+        Mobile
+        <span class="text-red-500 required-dot"> * </span>
+      </label>
+      <input
+        type="text"
+        id="mobile"
+        class="rounded-lg border-transparent flex-1 appearance-none border border-gray-500 w-full py-2 px-2 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent"
+        name="mobile"
+        placeholder="Patient mobile"
+      />
+    </div>
+
+    <div class="relative py-1">
+      <label for="address" class="text-gray-700">
+        Address
+        <span class="text-red-500 required-dot"> * </span>
+      </label>
+      <textarea
+        class="flex-1 w-full px-2 py-2 text-base text-gray-700 placeholder-gray-400 bg-white border border-gray-500 rounded-lg appearance-none focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent"
+        id="address"
+        placeholder="Enter patient address"
+        name="address"
+        rows="3"
+        cols="40"
+      ></textarea>
+    </div>
+
+    <div class="relative py-1">
+      <label for="country" class="text-gray-700">
+        Country
+        <span class="text-red-500 required-dot"> * </span>
+      </label>
+      <input
+        type="text"
+        id="country"
+        class="rounded-lg border-transparent flex-1 appearance-none border border-gray-500 w-full py-2 px-2 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent"
+        name="country"
+        placeholder="Enter Patient's country"
+      />
+    </div>
+
+    <div class="relative py-1">
+      <label for="age" class="text-gray-700">
+        Age
+        <span class="text-red-500 required-dot"> * </span>
+      </label>
+      <input
+        type="text"
+        id="moagebile"
+        class="rounded-lg border-transparent flex-1 appearance-none border border-gray-500 w-full py-2 px-2 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-transparent"
+        name="age"
+        placeholder="Patient age"
+      />
+    </div>
+
+    <div class="relative py-1">
+      <label for="marital_status" class="text-gray-700">
+        Marital Status
+        <span class="text-red-500 required-dot"> * </span>
+      </label>
+      <select
+        id="marital_status"
+        name="marital_status"
+        class="h-full px-4 py-2 pl-2 text-gray-500 bg-transparent border-gray-500 focus:ring-sky-500 bo focus:border-sky-500 pr-7 sm:text-sm rounded-md"
+      >
+        <option>Single</option>
+        <option>Married</option>
+        <option>Divorced</option>
+        <option>Not prefer to tell</option>
+      </select>
+    </div>
+
+    <div class="relative py-1">
+      <label for="gender" class="text-gray-700">
+        Gender
+        <span class="text-red-500 required-dot"> * </span>
+      </label>
+      <select
+        id="gender"
+        name="gender"
+        class="h-full px-4 py-2 pl-2 text-gray-500 bg-transparent border-gray-500 focus:ring-sky-500 bo focus:border-sky-500 pr-7 sm:text-sm rounded-md"
+      >
+        <option>Male</option>
+        <option>Female</option>
+        <option>Not prefer to tell</option>
+      </select>
+    </div>
+
+    <div class="flex flex-row justify-end items-center">
+      <button
+        type="submit"
+        class="mt-5 text-white bg-sky-700 hover:bg-sky-800 focus:ring-4 focus:outline-none focus:ring-sky-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
+      >
+        Create New Patient Record
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock content %}

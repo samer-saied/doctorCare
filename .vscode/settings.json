@@ -1,0 +1,43 @@
+{
+    "files.associations": {
+        "*.html": "django-html",
+        "*.djt": "django-html",
+        "*.djhtml": "django-html",
+        "**/templates/**/*.html": "django-html",
+        "**/templates/**/*": "django-txt",
+        "**/requirements{/**,*}.{txt,in}": "pip-requirements"
+    },
+    "emmet.triggerExpansionOnTab": true,
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "editor.suggest.showSnippets": true,
+    "editor.suggest.preview": true,
+    "editor.acceptSuggestionOnEnter": "on",
+    "editor.tabCompletion": "on",
+    "editor.parameterHints.enabled": true,
+    "editor.suggestOnTriggerCharacters": true,
+    "tabnine.experimentalAutoImports": true,
+    "emmet.includeLanguages": {
+        "django-html": "html",
+        "python": "html"
+    },
+    "editor.snippetSuggestions": "top",
+    "editor.quickSuggestions": {
+        "other": true,
+        "comments": true,
+        "strings": true
+    },
+    "[django-html]": {
+        "editor.defaultFormatter": "vscode.html-language-features",
+        "editor.formatOnSave": true,
+        "editor.quickSuggestions": {
+            "other": true,
+            "comments": true,
+            "strings": true
+        },
+        "editor.suggest.showSnippets": true
+    },
+    "html.suggest.html5": true,
+    "html.autoClosingTags": true,
+    "html.format.enable": true,
+    "files.trimTrailingWhitespace": true
+}
